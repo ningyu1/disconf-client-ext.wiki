@@ -8,14 +8,7 @@ disconf-client-ext增加了global的配置共享给所有的app，为什么要�
 
 让自己的app支持global特性的改造步骤：
 
-在pom中增加dependency
-
-1
-2
-3
-4
-5
-6
+1. 在pom中增加dependency
 <!-- disconf ext -->
 <dependency>
     <groupId>com.jiuyescm.framework</groupId>
@@ -72,8 +65,11 @@ disconf-client-ext增加了global的配置共享给所有的app，为什么要�
 
 4. 业务无需关注global配置，配置后会自动引入配置文件
 ![](http://s2.sinaimg.cn/orignal/001pq1Zpzy77McH3ovTb1)
-1. 自动加载的全局配置app：GLOBALPROP，版本：1.0.0，env：公用业务app的env
-2. 有一个配置项：global ，值：所有global的文件以“,”分割，例如：global-dubbo.properties,global-redis.properties,global-zookeeper.properties
-3. 其余都是配置文件，文件名称与配置项描述的名称一致，如果要添加配置文件，要记得在global配置项中的值后面追加文件名称
+
+4.1. 自动加载的全局配置app：GLOBALPROP，版本：1.0.0，env：公用业务app的env
+
+4.2. 有一个配置项：global ，值：所有global的文件以“,”分割，例如：global-dubbo.properties,global-redis.properties,global-zookeeper.properties
+
+4.3. 其余都是配置文件，文件名称与配置项描述的名称一致，如果要添加配置文件，要记得在global配置项中的值后面追加文件名称
 
 注意：以后业务app只需要关注项目特定的配置文件，例如：jdbc.properties,公共服务的配置统一走global。
